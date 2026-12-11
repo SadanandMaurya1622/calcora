@@ -1,0 +1,17 @@
+Tool: built-in image_gen.imagegen
+Mode: banner adaptation, transparent_background=false
+Input: assets/branding/app-icon.png
+Final output: design/emi-mitra-feature-graphic-1024x500.png
+Final export: opaque PNG, 1024 x 500 pixels; proportionally resized and center-cropped with macOS sips.
+
+Use case: ads-marketing.
+Asset type: Google Play feature graphic for the existing EMI Mitra app.
+Primary request: expand and recompose the supplied app-icon branding into a polished, wide 1024 x 500 pixel landscape promotional banner. This is a banner adaptation of the supplied artwork, not a replacement app icon.
+Input image 1: existing EMI Mitra circular app icon, reference for exact brand identity, emerald calculator, gold rupee coins, materials and colors.
+Output: one complete edge-to-edge opaque PNG banner, precisely 1024px wide by 500px tall, aspect ratio 2.048:1.
+Art direction: sophisticated, exceptionally clean finance-app marketing artwork. Deep emerald background #064E3B transitioning gently to #087F5B on the right, subtly illuminated mint halo behind the hero illustration. Very subtle broad curved tonal lines at the lower right. Rich but restrained green and warm gold palette, crisp white and pale mint typography. Beautiful soft studio lighting and convincing soft 3D shadows.
+Composition: generous 52px safe margins, strong left-to-right hierarchy. Left 56 percent is neatly aligned typography with comfortable spacing. Right 40 percent is one large premium 3D still life adapted from the original logo: emerald calculator tilted slightly with an ivory display reading exactly "EMI", white rounded buttons and one gold equals button, three ascending emerald chart bars behind it, a rising curved arrow, and a small stack of gold coins with a prominent embossed Indian rupee symbol ₹ on the front coin. Keep every element inside the canvas. Use no phone mockup or fabricated app screenshot.
+On the left place the exact main brand name "EMI Mitra" in large bold modern sans-serif white lettering, roughly 62px equivalent, one line. Beneath it the descriptor "Loan & Finance Calculator" in smaller pale mint medium-weight type, roughly 23px. Below, with generous vertical spacing, the existing tagline on two lines: "Calculate Smart." then "Plan Better." in a bold clean sans-serif around 37px; first line white, second line warm light gold. Along the bottom left, a compact readable row in pale mint, around 16px: "Works offline  •  No ads  •  Hindi & English". Keep type razor-sharp, perfectly spelled, with natural kerning. All text is horizontal.
+The right-side still life occupies about x610 to x960 and y100 to y410, so the left text does not overlap the artwork. Keep the title around x56 y80, descriptor around y160, tagline around y225 to y315, and feature row around y395, with optical adjustments for excellent balance.
+Constraints: reproduce only the exact text specified; no additional headings, no circular logo badge, no watermark, no app-store badge, no download button, no rank or price claim, no lending approval or guaranteed investment claim, no numbers on the calculator display. Preserve the recognizable brand motif of the supplied icon while making the banner feel spacious and professionally designed.
+
