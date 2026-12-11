@@ -8,6 +8,7 @@ import '../../core/localization/strings.dart';
 import '../../core/services/ads.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/app_logo.dart';
 import '../history/history_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -17,19 +18,7 @@ class HomeScreen extends ConsumerWidget {
     appBar: AppBar(
       title: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: emerald,
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: const Icon(
-              Icons.stacked_line_chart_rounded,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
+          const AppLogo(size: 44),
           const SizedBox(width: 10),
           const Flexible(
             child: FittedBox(

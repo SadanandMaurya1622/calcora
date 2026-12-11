@@ -1,5 +1,7 @@
 # EMI Mitra – Loan & Interest Calculator
 
+Android package name and iOS bundle ID: `com.emimitra.app`.
+
 **Calculate Smart. Plan Better.** An offline Android/iOS Flutter app in English and Hindi, with 27 working calculators, local loan records, reports, reminders, and consent-gated AdMob test integration. No account, backend, Firebase, or paid calculation API.
 
 ## Run
@@ -38,6 +40,12 @@ Key files:
 - `lib/features/loan_tracker/loan_record.dart`: payment allocation and daily interest.
 - `lib/core/database/app_database.dart`: schema version 2 and additive migrations.
 - `lib/features/reports/report_service.dart`: multilingual report generation and sharing.
+
+## Branding and startup
+
+The circular logo is shared by the launcher, dashboard, Settings/About and PDF headers. `lib/core/widgets/app_logo.dart` is the reusable Flutter widget. Native Android/iOS launch screens show the same artwork in light and dark mode; `lib/app/bootstrap.dart` keeps a branded splash visible while local preferences and SQLite open, then enters the dashboard without a fixed delay. Storage failures offer a retry and never replace user records. Run `python3 tool/generate_branding.py` (Pillow required) to regenerate platform icons and launch images from `design/app-icon-circular.png`.
+
+Native launch configuration follows the [Flutter Android splash guide](https://docs.flutter.dev/platform-integration/android/splash-screen), [Android icon safe-area guidance](https://developer.android.com/develop/ui/views/launch/splash-screen#dimensions) and [Flutter iOS launch guide](https://docs.flutter.dev/platform-integration/ios/launch-screen).
 
 ## Calculation conventions
 

@@ -98,6 +98,9 @@ class ReportData {
 
 class ReportService {
   static Future<Uint8List> build(ReportData data, AppSettings settings) async {
+    final logo = pw.MemoryImage(
+      (await rootBundle.load(appLogoAsset)).buffer.asUint8List(),
+    );
     final font = pw.Font.ttf(
       await rootBundle.load('assets/fonts/NotoSans-Regular.ttf'),
     );
@@ -225,7 +228,13 @@ class ReportService {
           child: pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
-              text('EMI MITRA', size: 20, color: green),
+              pw.Row(
+                children: [
+                  pw.Image(logo, width: 44, height: 44),
+                  pw.SizedBox(width: 12),
+                  text('EMI MITRA', size: 20, color: green),
+                ],
+              ),
               text(DateFormat('dd MMM yyyy').format(DateTime.now()), size: 9),
             ],
           ),

@@ -10,6 +10,7 @@ import '../../core/localization/strings.dart';
 import '../../core/services/ads.dart';
 import '../../core/services/reminders.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/app_logo.dart';
 import '../reports/report_service.dart';
 import '../loan_tracker/tracker_screen.dart';
 import 'settings_model.dart';
@@ -47,6 +48,26 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(context.tr('Settings'))),
       body: PageBody(
         children: [
+          Row(
+            children: [
+              const AppLogo(size: 64),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      appName,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(context.tr(tagline)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
           Surface(
             child: Column(
               children: [
@@ -217,11 +238,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.info_outline),
+                  leading: const AppLogo(size: 32),
                   title: Text(context.tr('About EMI Mitra')),
                   onTap: () => showAboutDialog(
                     context: context,
                     applicationName: 'EMI Mitra',
+                    applicationIcon: const AppLogo(size: 56),
                     applicationVersion: '1.0.0',
                     applicationLegalese: context.tr(tagline),
                     children: [

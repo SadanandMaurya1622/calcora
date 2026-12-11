@@ -1,0 +1,6 @@
+Tool: built-in image_gen.imagegen
+Mode: edit, transparent_background=true
+Input: design/app-icon-source.png
+Output: design/app-icon-circular.png
+
+Edit the supplied EMI Mitra app icon into a perfectly CIRCULAR app icon. This is the existing logo to preserve, not a reference for a redesign. Preserve the emerald green 3D calculator displaying 'EMI', the rising green bars and arrow, the gold rupee coin stack, and all brand lettering exactly: 'EMI Mitra' and 'Loan & Finance Calculator'. Keep the same original colors, materials, font styles, proportions of objects, and clean white interior. Change only the outer rounded-square/squircle badge into a true circular badge with a smooth emerald green circular rim, and adapt the bottom green and yellow swoosh to follow this circular boundary. Fit the entire existing design and all lettering comfortably inside the circle with a little breathing room; do not crop or remove letters, the calculator, arrow, or coins. Remove the black exterior completely. The area OUTSIDE the circle must be truly transparent alpha, with no black, white, checkerboard or square background. Center the circular badge in a square PNG canvas, with a tiny even transparent margin. Produce one polished circular app-icon asset, no mockup, no extra text, no extra icons, no background scene.

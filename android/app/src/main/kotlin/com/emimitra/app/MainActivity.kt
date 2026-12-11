@@ -1,4 +1,4 @@
-package com.emimitra.emi_mitra
+package com.emimitra.app
 
 import io.flutter.embedding.android.FlutterActivity
 

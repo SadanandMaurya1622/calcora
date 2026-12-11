@@ -9,6 +9,10 @@ extension Translation on BuildContext {
 String translate(String key, String language) =>
     language == 'hi' ? hindi[key] ?? key : key;
 const hindi = <String, String>{
+  'Opening your calculators…': 'आपके कैलकुलेटर खुल रहे हैं…',
+  'Your local data could not be opened. Please free device storage and retry.':
+      'स्थानीय डेटा नहीं खुल सका। डिवाइस में जगह खाली करके फिर कोशिश करें।',
+  'Retry': 'फिर कोशिश करें',
   'Home': 'होम',
   'Calculators': 'कैलकुलेटर',
   'Loan Tracker': 'उधार खाता',

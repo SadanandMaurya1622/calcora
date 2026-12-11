@@ -2,7 +2,7 @@
 
 ## Android
 
-The app uses application ID `com.emimitra.emi_mitra`, minimum API 24, compile/target API 36, Java 17 and core-library desugaring. Change the identifier before first publication if needed. Keep it stable after publishing.
+The app uses application ID `com.emimitra.app`, minimum API 24, compile/target API 36, Java 17 and core-library desugaring. Keep the identifier stable after publishing. Changing the ID creates a separate installation; use Settings → Export backup in an earlier development installation, then Import backup in the new installation to transfer local records.
 
 ```sh
 flutter pub get
@@ -45,7 +45,7 @@ flutter build ios --release --no-codesign
 open ios/Runner.xcworkspace
 ```
 
-In Xcode select your development team and your permanent bundle identifier. The iOS deployment minimum is 14.0, matching the file-picker plugin. Recheck dependency minimums when upgrading. Configure provisioning and archive. For a signed distributable archive:
+In Xcode select your development team. The app bundle identifier is `com.emimitra.app` in Debug, Profile and Release; the test target uses `com.emimitra.app.RunnerTests`. The iOS deployment minimum is 14.0, matching the file-picker plugin. Recheck dependency minimums when upgrading. Configure provisioning and archive. For a signed distributable archive:
 
 ```sh
 flutter build ipa --release --dart-define=STORE_URL=https://YOUR_ACTUAL_STORE_LISTING
