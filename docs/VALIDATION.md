@@ -1,6 +1,15 @@
 # Validation record
 
-## Current ad-free release: 1.0.0+2
+## mydigi package rename: 1.0.0+2
+
+Validated on 11 December 2026:
+
+- Android application ID/namespace and all iOS app configurations now use `com.mydigi.emimitra.app`; iOS test targets use `com.mydigi.emimitra.app.RunnerTests`.
+- `flutter build apk --release`: succeeded. The initial `--no-pub` attempt encountered stale generated integration-test registration; the normal build command refreshed it and passed.
+- `aapt dump badging build/app/outputs/flutter-apk/app-release.apk`: confirmed package `com.mydigi.emimitra.app` and launch activity `com.mydigi.emimitra.app.MainActivity`, version `1.0.0` / build `2`.
+- `plutil -lint ios/Runner.xcodeproj/project.pbxproj ios/Runner/Info.plist`: passed. iOS and AAB artifacts were not rebuilt for this rename; earlier artifacts below retain the previous identifier.
+
+## Ad-free release before the mydigi package rename: 1.0.0+2
 
 Validated on 11 December 2026 using Flutter 3.44.8 stable, Dart 3.12.2 and Android SDK 36.
 

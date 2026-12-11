@@ -6,7 +6,7 @@ Developer / Publisher: [DEVELOPER OR LEGAL BUSINESS NAME]
 
 Privacy contact: [SUPPORT EMAIL]
 
-Android package: `com.emimitra.app`
+Android package: `com.mydigi.emimitra.app`
 
 EMI Mitra provides financial calculators, savings estimates and personal loan records. This Privacy Policy explains how the app handles information. You do not need to create an account to use the app. The app contains no advertisements.
 

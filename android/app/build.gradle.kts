@@ -12,7 +12,7 @@ val signingFile = rootProject.file("key.properties")
 if (signingFile.exists()) signingProperties.load(FileInputStream(signingFile))
 
 android {
-    namespace = "com.emimitra.app"
+    namespace = "com.mydigi.emimitra.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -23,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.emimitra.app"
+        applicationId = "com.mydigi.emimitra.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

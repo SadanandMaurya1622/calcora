@@ -2,7 +2,7 @@
 
 ## Android
 
-The app uses application ID `com.emimitra.app`, minimum API 24, compile/target API 36, Java 17 and core-library desugaring. Keep the identifier stable after publishing. Changing the ID creates a separate installation; use Settings → Export backup in an earlier development installation, then Import backup in the new installation to transfer local records.
+The app uses application ID `com.mydigi.emimitra.app`, minimum API 24, compile/target API 36, Java 17 and core-library desugaring. Keep the identifier stable after publishing. Changing the ID creates a separate installation; use Settings → Export backup in an earlier development installation, then Import backup in the new installation to transfer local records.
 
 ```sh
 flutter pub get
@@ -14,7 +14,7 @@ flutter build appbundle --release
 
 The AAB is written to `build/app/outputs/bundle/release/app-release.aab`. Without signing configuration this is an unsigned validation artifact. Never publish a debug-signed build.
 
-After removing a native SDK, run `flutter clean` and `flutter pub get` before rebuilding. Incremental iOS output can retain old embedded frameworks even after the dependency is removed; inspect the final app package. The verified Android files for version `1.0.0+2` are also saved in `output/release/`.
+After removing a native SDK, run `flutter clean` and `flutter pub get` before rebuilding. Incremental iOS output can retain old embedded frameworks even after the dependency is removed; inspect the final app package. The Android files named `EMI-Mitra-1.0.0-2-no-ads.*` in `output/release/` predate the `mydigi` package rename; rebuild with the commands above to use the current identifier.
 
 Generate an upload key on your own machine, store it privately, and configure Play App Signing. Create ignored `android/key.properties`:
 
@@ -47,7 +47,7 @@ flutter build ios --release --no-codesign
 open ios/Runner.xcworkspace
 ```
 
-In Xcode select your development team. The app bundle identifier is `com.emimitra.app` in Debug, Profile and Release; the test target uses `com.emimitra.app.RunnerTests`. The iOS deployment minimum is 14.0, matching the file-picker plugin. Recheck dependency minimums when upgrading. Configure provisioning and archive. For a signed distributable archive:
+In Xcode select your development team. The app bundle identifier is `com.mydigi.emimitra.app` in Debug, Profile and Release; the test target uses `com.mydigi.emimitra.app.RunnerTests`. The iOS deployment minimum is 14.0, matching the file-picker plugin. Recheck dependency minimums when upgrading. Configure provisioning and archive. For a signed distributable archive:
 
 ```sh
 flutter build ipa --release --dart-define=STORE_URL=https://YOUR_ACTUAL_STORE_LISTING

@@ -1,6 +1,6 @@
 # EMI Mitra – Loan & Interest Calculator
 
-Android package name and iOS bundle ID: `com.emimitra.app`.
+Android package name and iOS bundle ID: `com.mydigi.emimitra.app`.
 
 **Calculate Smart. Plan Better.** An offline Android/iOS Flutter app in English and Hindi, with 27 working calculators, local loan records, reports and reminders. No ads, advertising SDKs, analytics, account, backend, Firebase or paid calculation API.
 
