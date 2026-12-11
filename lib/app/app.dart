@@ -4,7 +4,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/localization/strings.dart';
-import '../core/services/ads.dart';
 import '../core/theme/app_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/emi_calculator/calculator_screen.dart';
@@ -76,7 +75,6 @@ class _EmiMitraAppState extends ConsumerState<EmiMitraApp> {
     super.initState();
     if (widget.services) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(AdService.instance.initialize());
         unawaited(syncReminders(ref));
       });
     }

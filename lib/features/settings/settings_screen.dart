@@ -7,7 +7,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/database/app_database.dart';
 import '../../core/localization/strings.dart';
-import '../../core/services/ads.dart';
 import '../../core/services/reminders.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/app_logo.dart';
@@ -184,17 +183,6 @@ class SettingsScreen extends ConsumerWidget {
             padding: 0,
             child: Column(
               children: [
-                ValueListenableBuilder(
-                  valueListenable: AdService.instance.privacyRequired,
-                  builder: (c, required, _) => required
-                      ? ListTile(
-                          leading: const Icon(Icons.privacy_tip_outlined),
-                          title: Text(c.tr('Advertising privacy choices')),
-                          onTap: () =>
-                              guard(c, AdService.instance.privacyOptions),
-                        )
-                      : const SizedBox.shrink(),
-                ),
                 ListTile(
                   leading: const Icon(Icons.share_outlined),
                   title: Text(context.tr('Share app')),
@@ -312,6 +300,6 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 const privacyEn =
-    'Your calculations, loan records, names, optional phone numbers, notes and settings stay on this device. No account, backend or financial-data upload is used. The app does not access contacts, location, camera or microphone.\n\nExports and native sharing happen only when you request them. Files you share are then subject to the receiving app’s policies. Backups are unencrypted: store them securely. Clear application data deletes the local database records and settings; exported files must be deleted separately. Operating-system backups are disabled for Android and excluded on iOS.\n\nGoogle Mobile Ads may process IP addresses, device and advertising identifiers, ad interactions and diagnostics for advertising, fraud prevention and measurement. Financial input and loan records are never supplied to the advertising SDK. Required consent is requested before ads, and applicable privacy choices can be changed in Settings. Calculators work without an internet connection and when ads cannot load.\n\nReminders are local and optional; permission is requested only when enabled. Notifications contain no person name or amount.\n\nGoogle privacy policy: https://policies.google.com/privacy';
+    'EMI Mitra works offline and contains no advertisements, advertising SDKs, analytics or remote crash reporting. No account or developer-operated backend is used.\n\nYour calculation inputs and history, loan and payment records, names, optional phone numbers, notes and settings stay on this device. They are used for calculations, records, reports and reminders. The app does not upload them or collect advertising identifiers. It does not access contacts, SMS, call logs, location, camera or microphone.\n\nRecords remain until you delete them, clear app storage or uninstall the app. Settings > Clear application data deletes calculation history and loan/payment records, resets settings and cancels reminders. Saved reports, exported backups and shared copies must be deleted separately. Operating-system backups are disabled for Android and excluded on iOS.\n\nExports and sharing happen only when you request them, using the file picker or share sheet. The receiving app, person or cloud service handles its copy under its own policies. Store links open outside EMI Mitra and are subject to the destination’s policies.\n\nLocal records use the device’s app storage protections. The app does not separately encrypt its database, reports or backup files. Protect your device and exported files.\n\nReminders are local and optional; notification permission is requested only when enabled. Notifications contain no person name or amount. Disable them in app or device settings.';
 const privacyHi =
-    'आपकी गणनाएँ, उधार रिकॉर्ड, नाम, वैकल्पिक फ़ोन नंबर, टिप्पणियाँ और सेटिंग्स इसी डिवाइस पर रहती हैं। कोई खाता, बैकएंड या वित्तीय डेटा अपलोड नहीं है। ऐप संपर्क, स्थान, कैमरा या माइक्रोफ़ोन का उपयोग नहीं करता।\n\nनिर्यात और साझा करना केवल आपके अनुरोध पर होता है। साझा फ़ाइल पर प्राप्तकर्ता ऐप की नीति लागू होती है। बैकअप एन्क्रिप्ट नहीं है; सुरक्षित रखें। ऐप डेटा मिटाने पर स्थानीय रिकॉर्ड और सेटिंग्स हटती हैं; निर्यात की गई फ़ाइलें अलग से हटाएँ। Android पर सिस्टम बैकअप बंद है और iOS पर ऐप डेटा उससे बाहर रखा गया है।\n\nGoogle Mobile Ads विज्ञापन, धोखाधड़ी रोकथाम और मापन के लिए आईपी पता, डिवाइस तथा विज्ञापन पहचानकर्ता, विज्ञापन गतिविधि और निदान डेटा संसाधित कर सकता है। वित्तीय जानकारी विज्ञापन SDK को नहीं दी जाती। आवश्यक सहमति विज्ञापनों से पहले ली जाती है और गोपनीयता विकल्प सेटिंग्स में बदले जा सकते हैं। कैलकुलेटर इंटरनेट के बिना भी चलते हैं।\n\nरिमाइंडर स्थानीय और वैकल्पिक हैं। अनुमति चालू करने पर ही माँगी जाती है। सूचनाओं में नाम या राशि नहीं होती।\n\nGoogle गोपनीयता नीति: https://policies.google.com/privacy';
+    'ईएमआई मित्र ऑफ़लाइन काम करता है। इसमें विज्ञापन, विज्ञापन SDK, उपयोग की निगरानी या सर्वर पर क्रैश रिपोर्ट भेजने की सुविधा नहीं है। कोई खाता या डेवलपर का बैकएंड नहीं है।\n\nआपकी गणना की जानकारी और इतिहास, उधार तथा भुगतान रिकॉर्ड, नाम, वैकल्पिक फ़ोन नंबर, टिप्पणियाँ और सेटिंग्स इसी डिवाइस पर रहती हैं। इनका उपयोग गणना, रिकॉर्ड, रिपोर्ट और रिमाइंडर के लिए होता है। ऐप इन्हें अपलोड नहीं करता और विज्ञापन पहचानकर्ता एकत्र नहीं करता। यह संपर्क, SMS, कॉल लॉग, स्थान, कैमरा या माइक्रोफ़ोन का उपयोग नहीं करता।\n\nरिकॉर्ड आपके मिटाने, ऐप का स्टोरेज साफ़ करने या ऐप हटाने तक रहते हैं। सेटिंग्स > ऐप का डेटा मिटाएँ से गणना इतिहास, उधार और भुगतान रिकॉर्ड हटते हैं, सेटिंग्स रीसेट होती हैं और रिमाइंडर रद्द होते हैं। सहेजी गई रिपोर्ट, निर्यात किए गए बैकअप और साझा प्रतियाँ अलग से मिटानी होंगी। Android पर सिस्टम बैकअप बंद है और iOS पर ऐप डेटा उससे बाहर रखा गया है।\n\nनिर्यात और साझा करना केवल आपके अनुरोध पर फ़ाइल पिकर या शेयर शीट से होता है। प्राप्तकर्ता ऐप, व्यक्ति या क्लाउड सेवा अपनी नीति के अनुसार उस प्रति को संभालते हैं। स्टोर लिंक ईएमआई मित्र के बाहर खुलते हैं और संबंधित सेवा की नीति लागू होती है।\n\nस्थानीय रिकॉर्ड डिवाइस के ऐप स्टोरेज की सुरक्षा पर निर्भर हैं। ऐप डेटाबेस, रिपोर्ट और बैकअप फ़ाइलों को अलग से एन्क्रिप्ट नहीं करता। अपने डिवाइस और निर्यात की गई फ़ाइलों को सुरक्षित रखें।\n\nरिमाइंडर स्थानीय और वैकल्पिक हैं। सूचना की अनुमति चालू करने पर ही माँगी जाती है। सूचनाओं में नाम या राशि नहीं होती। इन्हें ऐप या डिवाइस की सेटिंग्स में बंद कर सकते हैं।';

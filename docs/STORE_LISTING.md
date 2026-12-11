@@ -4,13 +4,13 @@
 
 Title (30-character limit): **EMI Mitra: Loan & Interest**
 
-Short description: **Offline EMI, interest and investment calculators with a private loan tracker.**
+Short description: **Ad-free EMI, interest and investment calculators with an offline loan tracker.**
 
 Full description:
 
 Calculate Smart. Plan Better.
 
-EMI Mitra helps you understand loan payments, interest and savings in a clear English or Hindi interface. Make calculations offline without an account.
+EMI Mitra helps you understand loan payments, interest and savings in a clear English or Hindi interface. Make calculations offline without an account or advertisements.
 
 Explore EMI, home, personal, car, bike and education loans. Compare up to three offers, view full repayment schedules and see how prepayments could change your interest cost or repayment period. Lowest EMI and lowest total cost are highlighted separately.
 
@@ -20,19 +20,19 @@ Keep personal lending and borrowing records locally. Add partial payments, revie
 
 Choose light or dark appearance, Hindi or English, Indian or international number formatting, and a display currency. Currency selection changes formatting only; it does not convert money.
 
-Calculations work offline. Advertising and app-store links require internet access. No loans are offered through the app. Results are estimates and may differ from lender calculations. Investment returns are not guaranteed. This application does not provide financial advice or lending services.
+Calculations and local records work offline. The app contains no advertisements, subscriptions or in-app purchases. Optional app-store links open in an external app and require internet access there. No loans are offered through the app. Results are estimates and may differ from lender calculations. Investment returns are not guaranteed. This application does not provide financial advice or lending services.
 
 ## Hindi
 
 Title: **EMI Mitra: ऋण और ब्याज**
 
-Short description: **ऑफ़लाइन ईएमआई, ब्याज और निवेश गणना। निजी उधार खाता और हिंदी की सुविधा।**
+Short description: **बिना विज्ञापन ईएमआई, ब्याज और निवेश गणना। ऑफ़लाइन उधार खाता और हिंदी की सुविधा।**
 
 Full description:
 
 समझदारी से गणना। बेहतर योजना।
 
-ईएमआई मित्र में ऋण की किस्तें, ब्याज और बचत का अनुमान आसानी से लगाएँ। हिंदी और अंग्रेज़ी में उपयोग करें; गणना के लिए इंटरनेट या खाते की ज़रूरत नहीं।
+ईएमआई मित्र में ऋण की किस्तें, ब्याज और बचत का अनुमान आसानी से लगाएँ। हिंदी और अंग्रेज़ी में उपयोग करें; गणना के लिए इंटरनेट या खाते की ज़रूरत नहीं। ऐप में विज्ञापन, सदस्यता शुल्क या इन-ऐप खरीदारी नहीं है।
 
 गृह, व्यक्तिगत, कार, बाइक और शिक्षा ऋण की गणना करें। तीन ऋण प्रस्तावों की तुलना करें और पूर्व भुगतान से ब्याज या अवधि में बदलाव देखें। मासिक और सालाना भुगतान तालिका उपलब्ध है।
 
@@ -54,4 +54,4 @@ Use real app captures without fake financial balances or bank logos. Prepare sep
 6. “Plan your savings” — SIP growth and estimate disclaimer.
 7. “Works offline. Speaks Hindi.” — Hindi settings/dark theme.
 
-Use the circular artwork in `design/app-icon-circular.png` and the 1024px export in `assets/branding/app-icon.png` for app-icon branding. The originally supplied image is preserved in `design/app-icon-source.png`. Run `python3 tool/generate_branding.py` to export the platform assets. Android launcher and round-icon resources have transparent corners; iOS uses an opaque white backing as required, and the launcher controls the outer icon mask. Do not claim guaranteed returns, loan approval, bank affiliation or regulatory certification. Enter the Finance category and accurate advertising declarations. Replace template publisher/contact information before publication.
+Use the circular artwork in `design/app-icon-circular.png` and the 1024px export in `assets/branding/app-icon.png` for app-icon branding. The originally supplied image is preserved in `design/app-icon-source.png`. Run `python3 tool/generate_branding.py` to export the platform assets. Android launcher and round-icon resources have transparent corners; iOS uses an opaque white backing as required, and the launcher controls the outer icon mask. Do not claim guaranteed returns, loan approval, bank affiliation or regulatory certification. Enter the Finance category and select **No** for the Contains ads declaration for this release. Replace template publisher/contact information before publication.

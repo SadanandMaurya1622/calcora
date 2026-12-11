@@ -250,7 +250,6 @@ const hindi = <String, String>{
   'About EMI Mitra': 'ईएमआई मित्र के बारे में',
   'Rate app': 'ऐप को रेट करें',
   'Share app': 'ऐप साझा करें',
-  'Advertising privacy choices': 'विज्ञापन गोपनीयता विकल्प',
   'App is not published yet.': 'ऐप अभी प्रकाशित नहीं हुआ है।',
   'Close': 'बंद करें',
   'Please enter a valid value': 'कृपया मान्य संख्या दर्ज करें',

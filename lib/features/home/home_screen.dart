@@ -5,7 +5,6 @@ import '../../core/constants/app_constants.dart';
 import '../../core/constants/calculators.dart';
 import '../../core/database/app_database.dart';
 import '../../core/localization/strings.dart';
-import '../../core/services/ads.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/app_logo.dart';
@@ -170,7 +169,6 @@ class HomeScreen extends ConsumerWidget {
               error: (e, s) =>
                   Text(context.tr('Something went wrong. Please try again.')),
             ),
-        const AdPlacement(),
         const SizedBox(height: 24),
         Text(
           context.tr(disclaimer),
@@ -203,10 +201,7 @@ class CalculatorGrid extends StatelessWidget {
                 child: Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    onTap: () async {
-                      await context.push('/calculator/${spec.id}');
-                      AdService.instance.naturalBreak();
-                    },
+                    onTap: () => context.push('/calculator/${spec.id}'),
                     child: Padding(
                       padding: const EdgeInsets.all(17),
                       child: Column(
@@ -322,7 +317,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
             const EmptyState('No matches', 'Try another search.')
           else
             CalculatorGrid(items: items),
-          const AdPlacement(native: true),
           const SizedBox(height: 24),
         ],
       ),

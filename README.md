@@ -2,16 +2,16 @@
 
 Android package name and iOS bundle ID: `com.emimitra.app`.
 
-**Calculate Smart. Plan Better.** An offline Android/iOS Flutter app in English and Hindi, with 27 working calculators, local loan records, reports, reminders, and consent-gated AdMob test integration. No account, backend, Firebase, or paid calculation API.
+**Calculate Smart. Plan Better.** An offline Android/iOS Flutter app in English and Hindi, with 27 working calculators, local loan records, reports and reminders. No ads, advertising SDKs, analytics, account, backend, Firebase or paid calculation API.
 
 ## Run
 
 ```sh
 flutter pub get
-flutter run --dart-define=ENABLE_ADS=false
+flutter run
 ```
 
-Enable Google's sample ads by omitting `ENABLE_ADS=false`. All calculations and local records work without a network. Android requires API 24+ and iOS requires 14.0+. Ads and platform store links need a connection.
+All calculations and local records work without a network. Android requires API 24+ and iOS requires 14.0+. Optional platform store links open in an external app and need a connection there. The Android release does not request internet or advertising ID permissions.
 
 This workspace was implemented with Flutter **3.44.8 stable / Dart 3.12.2**. The global SDK has local changes; `flutter upgrade` refused to overwrite them. Upgrade a clean SDK to the latest stable separately, then rerun analysis and tests. `pubspec.lock` is committed for reproducibility. `image` is intentionally pinned to 4.5.4 because newer image 4.11 uses an archive API incompatible with the dependency constraints of notifications 21. The latter supports this project's Android API 36 toolchain.
 
@@ -30,7 +30,7 @@ This workspace was implemented with Flutter **3.44.8 stable / Dart 3.12.2**. The
 
 ## Structure
 
-`lib/app/` contains the Riverpod application and GoRouter navigation. `lib/core/` contains the reusable input/card/chart components, theme/localization, SQLite repository, finance engines, notifications and ads. `lib/features/` contains dashboard/catalog, shared calculator rendering and schedules, comparison, tracker, history/favorites, reporting and settings. Declarative calculator definitions share one calculation screen and pure calculation engine, avoiding divergent formulas between loan-specific screens. Business calculations contain no platform calls. Records never enter ad requests or logs.
+`lib/app/` contains the Riverpod application and GoRouter navigation. `lib/core/` contains the reusable input/card/chart components, theme/localization, SQLite repository, finance engines and notifications. `lib/features/` contains dashboard/catalog, shared calculator rendering and schedules, comparison, tracker, history/favorites, reporting and settings. Declarative calculator definitions share one calculation screen and pure calculation engine, avoiding divergent formulas between loan-specific screens. Business calculations contain no platform calls. Financial records are not uploaded or written to diagnostic logs.
 
 Key files:
 
@@ -56,21 +56,21 @@ See [docs/CALCULATIONS.md](docs/CALCULATIONS.md). Defaults are examples, not cur
 ```sh
 flutter analyze
 flutter test
-flutter test integration_test/offline_flow_test.dart -d DEVICE_ID --dart-define=ENABLE_ADS=false
+flutter test integration_test/offline_flow_test.dart -d DEVICE_ID
 ```
 
 Tests cover every formula and calculator's defaults, cent reconciliation, zero rates, prepayment, leap dates, payment allocation, SQLite backup validation, actual schema migration, navigation, bilingual UI, small screens and reports. The report test writes English/Hindi QA samples to ignored `output/pdf/`. Device tests use a separate test database and do not overwrite personal app records.
 
 ## Android and iOS releases
 
-See [docs/RELEASE.md](docs/RELEASE.md) for signing, build commands, AdMob consent setup, target SDK sources, and checks requiring a real device. Release builds without `android/key.properties` are **unsigned**; they do not silently use a debug signing key. You must configure your own Play/App Store identities, keys and consent messages before distribution.
+See [docs/RELEASE.md](docs/RELEASE.md) for signing, build commands, store configuration, target SDK sources, and checks requiring a real device. Release builds without `android/key.properties` are **unsigned**; they do not silently use a debug signing key. Configure the publisher's Play/App Store identities and signing keys before distribution.
 
-Store listing and screenshot copy: [docs/STORE_LISTING.md](docs/STORE_LISTING.md). Privacy template and advertising data-safety guidance: [docs/PRIVACY.md](docs/PRIVACY.md).
+Store listing and screenshot copy: [docs/STORE_LISTING.md](docs/STORE_LISTING.md). Publication-ready privacy policy draft: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md). Publication and Data safety guidance: [docs/PRIVACY.md](docs/PRIVACY.md).
 
-`STORE_URL` enables the Rate app link and adds the published listing URL to Share app. This action is deliberately unavailable until there is a real listing. Remove Ads has an entitlement hook; no fake purchase button or payment flow is presented. Rewarded ads are an opt-in service hook with no features locked behind ads. Interstitials default off and, when enabled, only run at a natural break after five calculator visits with a ten-minute minimum interval.
+`STORE_URL` enables the Rate app link and adds the published listing URL to Share app. This action is deliberately unavailable until there is a real listing. All calculator and record-keeping features are available without ads, subscriptions or in-app purchases.
 
 ## Privacy
 
-Financial data stays in SQLite/SharedPreferences in the app sandbox. OS cloud/device-transfer backups are disabled on Android; app data directories are excluded from iOS backup. Exported files are unencrypted and are under the user's control. Notifications omit names and amounts. No contacts, location, camera or microphone permissions are requested. Google advertising SDK data practices are disclosed separately. SQLite itself is not encrypted; device encryption and the OS sandbox protect data at rest.
+Financial data stays in SQLite/SharedPreferences in the app sandbox. OS cloud/device-transfer backups are disabled on Android; app data directories are excluded from iOS backup. Exported files are unencrypted and are under the user's control. Notifications omit names and amounts. No contacts, location, camera or microphone permissions are requested. No advertising, analytics or remote crash-reporting SDK is included. SQLite itself is not separately encrypted; the app relies on operating-system storage protections.
 
 > This application is intended for informational and educational purposes only. Calculation results are estimates and may differ from actual bank or lender calculations. This application does not provide financial advice or lending services.

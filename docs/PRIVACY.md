@@ -1,40 +1,41 @@
-# Privacy policy publication template and Data safety guidance
+# Privacy publication and Play Console declarations
 
-Publish a reachable HTTPS privacy page before submitting the app. Replace the publisher/contact fields with real details; this document is a template, not a claim that an entity has been established.
+The current release has no advertisements, advertising SDKs, analytics, remote crash reporting, accounts or developer-operated backend. Calculation and loan records stay on the device. PDF sharing and backup export happen only when the user selects a file destination or recipient.
 
-Publisher: [legal publisher name]
-Contact: [monitored support email]
-Effective date: [publication date]
-Application: EMI Mitra – Loan & Interest Calculator
+## Publish the privacy policy
 
-## Local information
+Use [PRIVACY_POLICY.md](PRIVACY_POLICY.md) as the public policy. Replace the publisher name, support email and effective date with real details. Confirm that the support-email retention terms match the publisher's actual practices.
 
-Calculations, optional person names/phone numbers, notes, loan/payment records and preferences are stored in the device's app sandbox. No account or backend is used. The publisher does not receive these financial records. The application does not request contacts, location, camera or microphone access. Notification permission is optional and requested only when reminders are enabled.
+Publish the policy at an active HTTPS URL that is publicly accessible without login or geographic restrictions. Use a webpage, not a PDF or a document that visitors can edit. Enter that URL in Play Console. The in-app English/Hindi policy is available in Settings; add the real publisher/contact information there before submission and keep its disclosures consistent with the public page.
 
-Local records are retained until the user deletes them or removes the app. Clear application data removes database contents and preferences and cancels notifications. Android system backup and device-transfer inclusion are disabled; iOS application data is excluded from backup. Exported backup/report files are separate copies and must be deleted separately. JSON backups are unencrypted; users should keep them private.
+Google requires developer/contact details, data handling, security, retention and deletion information in the policy, including for apps without data collection. See [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en).
 
-## Sharing
+## Data safety worksheet for this release
 
-PDF/text sharing and backup export are initiated by the user through native system interfaces. The receiving app or person controls its copy and may apply its own privacy policy. No silent sharing occurs.
+| Play Console item | Answer for the current app |
+| --- | --- |
+| Contains ads | No |
+| Uses advertising ID | No |
+| Collects user data off device | No |
+| Shares user data under the Data safety definition | No; exports and sharing occur only through explicit user actions with a chosen destination |
+| Allows account creation | No |
+| Data deletion | Individual record deletion, Settings > Clear application data, Android storage clearing or uninstall; exported/shared copies must be deleted separately |
 
-## Advertising
+These answers apply to the current build. Google excludes purely local processing from data collection and provides a sharing exception for specific, expected user-initiated transfers. Review [the Data safety definitions](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) if the implementation changes. Do not describe local records as encrypted by the app: the database and exported files have no additional app-level encryption. No account-deletion website is needed for account creation because the app has no accounts.
 
-The included Google Mobile Ads SDK can process IP addresses, device/advertising identifiers, app/ad interactions and diagnostics for advertising, measurement, fraud prevention and security. Approximate location can be inferred from an IP address even though the app requests no location permission. Financial calculator inputs, names, phone numbers, notes and balances are not supplied to the SDK.
+All active distributed versions must be considered when completing the listing's Data safety declaration. If an older version with advertising is still available to users in a release track, review its practices as well before changing the declaration.
 
-Applicable consent is collected through Google's UMP before ad requests. Required privacy options are available in Settings. If ads cannot load, all financial features remain available. Review [Google's privacy policy](https://policies.google.com/privacy), [SDK data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure) and [UMP guidance](https://developers.google.com/admob/flutter/privacy) against the exact SDK version and demand sources used in the distributed build.
+## Local records, permissions and security
 
-## Notifications
+- Inputs, calculation history, names, optional manually entered phone numbers, notes, loan/payment records and preferences are stored in the app's private storage.
+- The app requests no contacts, location, SMS, call log, camera or microphone access. Android release builds have no internet or advertising ID permission. Debug/profile internet permission is only for Flutter tooling.
+- Notification permission is optional. Reminders are local and contain generic text without names or amounts.
+- Local records remain until deletion or removal of the app. Clear application data deletes financial/history records, resets preferences and cancels reminders.
+- Android system backup/device transfer inclusion is disabled; iOS app data is excluded from backup. User-created exports and shared copies are separate and must be deleted separately.
+- Database and export files are not separately encrypted by the app. Device storage protection and the operating-system sandbox protect local records.
 
-Reminders are scheduled locally. They show only generic reminder text, no person name or financial amount. Users can disable them in the app or system settings.
+## Financial features
 
-## Terms summary
+Declare the actual calculator/planning and personal record-keeping features. The app does not offer loans, loan applications, payments or financial advice. Results are estimates, and investment returns are not guaranteed. No subscription or in-app purchase is implemented.
 
-This application is intended for informational and educational purposes only. Calculation results are estimates and may differ from actual bank or lender calculations. This application does not provide financial advice or lending services.
-
-Users should verify inputs, lender terms, taxes, compounding conventions and dates. Investment returns are not guaranteed. No bank, lender or investment provider is recommended solely on a calculated result. Store billing is not active in this version.
-
-## Data safety submission worksheet
-
-The developer must answer the Play Console questionnaire for the actual release configuration, not just the app's own database. An ad-enabled build should not be declared “collects no data” merely because calculations are offline. Review Google's current SDK disclosures for device/other IDs, app interactions, diagnostics and approximate location, purposes, sharing, encryption in transit and deletion rights. Document any mediation changes separately. App financial records are local-only unless the user explicitly exports/shares them; ensure no future analytics or crash reporting starts capturing inputs.
-
-Verify the Ads declaration, target audience, financial features declaration and any required account-deletion response against actual features. There are no user accounts to delete; the app provides local deletion. Declare the product as a calculator/planning tool, not a lending service. This worksheet does not replace the publisher's review of applicable store rules and laws.
+Before submission, verify the target audience, financial features declaration, public support contact and privacy URL against the actual release. These publisher details cannot be inferred from the app's source code.
